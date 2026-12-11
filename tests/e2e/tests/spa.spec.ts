@@ -19,7 +19,7 @@ test.describe("Single Page Apps", () => {
   test("Restores the window scroll position in Single Page Apps", async ({
     page,
   }) => {
-    page.setViewportSize({ width: 1000, height: 1200 });
+    await page.setViewportSize({ width: 1000, height: 1200 });
     const page1Position = await scrollTo(page, { top: 300 });
 
     await wait(SCROLL_DEBOUNCE_MS * 2);

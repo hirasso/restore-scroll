@@ -7,7 +7,7 @@ test.describe("Restore Scroll", () => {
   });
 
   test("Restores scroll positions after a reload", async ({ page }) => {
-    page.setViewportSize({ width: 1000, height: 1000 });
+    await page.setViewportSize({ width: 1000, height: 1000 });
     await page
       .getByTestId("vertical-scroll-container")
       .scrollIntoViewIfNeeded();
@@ -22,11 +22,11 @@ test.describe("Restore Scroll", () => {
     };
 
     /**
-     * await page.reload({ waitUntil: "networkidle" }); causes problems with FireFox.
-     * The following seems to be working.
+     * page.reload({ waitUntil: "networkidle" }) causes problems with Firefox.
+     * waitForLoadState() would resolve immediately (already loaded), so wait for the next load event
      */
     await Promise.all([
-      page.waitForLoadState("networkidle"),
+      page.waitForEvent("load"),
       page.evaluate(() => window.location.reload()),
     ]);
 
